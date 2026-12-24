@@ -1,0 +1,226 @@
+* {
+     margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #111923;
+  font-family: Arial, sans-serif;
+  color: white;
+  transition: background 1s ease;
+}
+
+/* Main Container */
+.scene-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  padding: 30px;
+}
+
+/* Lamp Side */
+.lamp-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Lamp Container */
+.lamp-container {
+  position: relative;
+  width: 250px;
+  height: 350px;
+}
+
+/* Lamp Shade */
+.lamp-shade {
+  position: absolute;
+  top: 40px;
+  left: 50px;
+  width: 150px;
+  height: 90px;
+  background: linear-gradient(135deg, #333, #080808);
+  border: 2px solid #555;
+  border-radius: 80px 80px 15px 15px;
+  z-index: 5;
+  transition: box-shadow 0.8s ease;
+}
+
+/* Lamp Bulb */
+.lamp-bulb {
+  position: absolute;
+  top: 125px;
+  left: 115px;
+  width: 20px;
+  height: 25px;
+  background: #ffe6a0;
+  border-radius: 50%;
+  opacity: 0;
+  transition:
+    opacity 0.5s,
+    box-shadow 0.5s;
+  z-index: 4;
+}
+
+/* Lamp Arm */
+.lamp-arm {
+  position: absolute;
+  top: 125px;
+  left: 120px;
+  width: 8px;
+  height: 130px;
+  background: #888;
+  border-radius: 10px;
+  transform: rotate(-10deg);
+}
+
+/* Lamp Base */
+.lamp-base {
+  position: absolute;
+  bottom: 50px;
+  left: 50px;
+  width: 150px;
+  height: 18px;
+  background: linear-gradient(#888, #222);
+  border-radius: 50%;
+}
+
+/* Pull Chain */
+.pull-chain {
+  position: absolute;
+  width: 30px;
+  height: 100px;
+  top: 75px;
+  right: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+  touch-action: none;
+  z-index: 10;
+  transform-origin: top center;
+  transition: transform 0.2s ease;
+}
+
+.chain-string {
+  width: 2px;
+  height: 65px;
+  background: linear-gradient(to right, #777, #ddd, #777);
+}
+
+.chain-handle {
+  width: 11px;
+  height: 22px;
+  border-radius: 8px;
+  background: linear-gradient(to right, #777, #eee, #777);
+  box-shadow: 0 0 5px #aaa;
+}
+
+.pull-chain:active {
+  cursor: grabbing;
+}
+
+/* Login Form */
+.login-form {
+  flex: 1;
+  max-width: 400px;
+  padding: 35px;
+  background: rgba(15, 20, 32, 0.9);
+  border: 1px solid #41495b;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  transition:
+    opacity 1s ease,
+    transform 1s ease,
+    box-shadow 1s ease;
+}
+
+.login-form h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.login-form p {
+  color: #aaa;
+  margin-bottom: 30px;
+  font-size: 13px;
+}
+
+/* Form Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 14px;
+}
+
+.form-group input {
+  padding: 14px;
+  background: #202738;
+  color: white;
+  border: 1px solid #41495b;
+  border-radius: 10px;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #ffbd4a;
+}
+
+/* Login Button */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #ffad27, #ffd16a);
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px #ffb52e;
+}
+
+/* Hidden Login Form */
+.login-form.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(25px);
+}
+
+/* Show Login Form */
+.login-form.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Lamp ON */
+body.light-on {
+  background: #292332;
+}
+
+/* Glowing Bulb */
+body.light-on .lamp-bulb {
+  opacity: 1;
+  box-shadow:
+    0 0 20px #ffe8a3,
+    0 0 50px #ffd45d,
+    0 0 100px #ffbb38,
+    0 0 150px rgba(255, 187, 56, 0.5);
+}
