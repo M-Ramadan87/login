@@ -1,226 +1,319 @@
+
+/* General Settings */
 * {
-     margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  background: #111923;
-  font-family: Arial, sans-serif;
-  color: white;
-  transition: background 1s ease;
+    min-height: 100vh;
+    background: #111923;
+    font-family: Arial, sans-serif;
+    color: white;
+    transition: background 1s ease;
+    overflow-x: hidden;
 }
 
 /* Main Container */
 .scene-container {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 60px;
-  padding: 30px;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(30px, 6vw, 90px);
+    padding: 30px;
 }
 
 /* Lamp Side */
 .lamp-side {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-width: 0;
 }
 
 /* Lamp Container */
 .lamp-container {
-  position: relative;
-  width: 250px;
-  height: 350px;
+    position: relative;
+    width: 250px;
+    height: 350px;
 }
 
 /* Lamp Shade */
 .lamp-shade {
-  position: absolute;
-  top: 40px;
-  left: 50px;
-  width: 150px;
-  height: 90px;
-  background: linear-gradient(135deg, #333, #080808);
-  border: 2px solid #555;
-  border-radius: 80px 80px 15px 15px;
-  z-index: 5;
-  transition: box-shadow 0.8s ease;
+    position: absolute;
+    top: 40px;
+    left: 50px;
+    width: 150px;
+    height: 90px;
+    background: linear-gradient(135deg, #333, #080808);
+    border: 2px solid #555;
+    border-radius: 80px 80px 15px 15px;
+    z-index: 5;
+    transition: box-shadow 0.8s ease;
 }
 
 /* Lamp Bulb */
 .lamp-bulb {
-  position: absolute;
-  top: 125px;
-  left: 115px;
-  width: 20px;
-  height: 25px;
-  background: #ffe6a0;
-  border-radius: 50%;
-  opacity: 0;
-  transition:
-    opacity 0.5s,
-    box-shadow 0.5s;
-  z-index: 4;
+    position: absolute;
+    top: 125px;
+    left: 115px;
+    width: 20px;
+    height: 25px;
+    background: #ffe6a0;
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 4;
+    transition: 0.5s;
 }
 
 /* Lamp Arm */
 .lamp-arm {
-  position: absolute;
-  top: 125px;
-  left: 120px;
-  width: 8px;
-  height: 130px;
-  background: #888;
-  border-radius: 10px;
-  transform: rotate(-10deg);
+    position: absolute;
+    top: 125px;
+    left: 120px;
+    width: 8px;
+    height: 130px;
+    background: #888;
+    border-radius: 10px;
+    transform: rotate(-10deg);
 }
 
 /* Lamp Base */
 .lamp-base {
-  position: absolute;
-  bottom: 50px;
-  left: 50px;
-  width: 150px;
-  height: 18px;
-  background: linear-gradient(#888, #222);
-  border-radius: 50%;
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+    width: 150px;
+    height: 18px;
+    background: linear-gradient(#888, #222);
+    border-radius: 50%;
 }
 
 /* Pull Chain */
 .pull-chain {
-  position: absolute;
-  width: 30px;
-  height: 100px;
-  top: 75px;
-  right: 5px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: grab;
-  touch-action: none;
-  z-index: 10;
-  transform-origin: top center;
-  transition: transform 0.2s ease;
+    position: absolute;
+    width: 30px;
+    height: 100px;
+    top: 75px;
+    right: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: grab;
+    touch-action: none;
+    z-index: 10;
+    transform-origin: top center;
 }
 
 .chain-string {
-  width: 2px;
-  height: 65px;
-  background: linear-gradient(to right, #777, #ddd, #777);
+    width: 2px;
+    height: 65px;
+    background: linear-gradient(to right, #777, #ddd, #777);
 }
 
 .chain-handle {
-  width: 11px;
-  height: 22px;
-  border-radius: 8px;
-  background: linear-gradient(to right, #777, #eee, #777);
-  box-shadow: 0 0 5px #aaa;
+    width: 11px;
+    height: 22px;
+    border-radius: 8px;
+    background: linear-gradient(to right, #777, #eee, #777);
+    box-shadow: 0 0 5px #aaa;
 }
 
 .pull-chain:active {
-  cursor: grabbing;
+    cursor: grabbing;
 }
 
 /* Login Form */
 .login-form {
-  flex: 1;
-  max-width: 400px;
-  padding: 35px;
-  background: rgba(15, 20, 32, 0.9);
-  border: 1px solid #41495b;
-  border-radius: 20px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-  transition:
-    opacity 1s ease,
-    transform 1s ease,
-    box-shadow 1s ease;
+    flex: 1;
+    width: 100%;
+    max-width: 400px;
+    min-width: 0;
+    padding: 35px;
+    background: rgba(15, 20, 32, 0.9);
+    border: 1px solid #41495b;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        box-shadow 1s ease;
 }
 
 .login-form h2 {
-  font-size: 30px;
-  margin-bottom: 10px;
+    font-size: 30px;
+    margin-bottom: 10px;
 }
 
 .login-form p {
-  color: #aaa;
-  margin-bottom: 30px;
-  font-size: 13px;
+    color: #aaa;
+    margin-bottom: 30px;
+    font-size: 13px;
 }
 
 /* Form Group */
 .form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
 .form-group label {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 .form-group input {
-  padding: 14px;
-  background: #202738;
-  color: white;
-  border: 1px solid #41495b;
-  border-radius: 10px;
-  outline: none;
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    background: #202738;
+    color: white;
+    border: 1px solid #41495b;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
 }
 
 .form-group input:focus {
-  border-color: #ffbd4a;
+    border-color: #ffbd4a;
 }
 
 /* Login Button */
 .login-btn {
-  width: 100%;
-  padding: 14px;
-  background: linear-gradient(90deg, #ffad27, #ffd16a);
-  border: none;
-  border-radius: 10px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #ffad27, #ffd16a);
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
 .login-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 20px #ffb52e;
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #ffb52e;
 }
 
-/* Hidden Login Form */
+/* Hidden Form */
 .login-form.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(25px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(25px);
 }
 
-/* Show Login Form */
+/* Visible Form */
 .login-form.show {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
 }
 
 /* Lamp ON */
 body.light-on {
-  background: #292332;
+    background: #292332;
 }
 
-/* Glowing Bulb */
+/* Bulb Glow */
 body.light-on .lamp-bulb {
-  opacity: 1;
-  box-shadow:
-    0 0 20px #ffe8a3,
-    0 0 50px #ffd45d,
-    0 0 100px #ffbb38,
-    0 0 150px rgba(255, 187, 56, 0.5);
+    opacity: 1;
+    box-shadow:
+        0 0 20px #ffe8a3,
+        0 0 50px #ffd45d,
+        0 0 100px #ffbb38,
+        0 0 150px rgba(255, 187, 56, 0.5);
+}
+
+/* Shade Glow */
+body.light-on .lamp-shade {
+    box-shadow:
+        0 0 30px #ffdc83,
+        0 0 90px rgba(255, 196, 70, 0.5);
+}
+
+/* Form Glow */
+body.light-on .login-form {
+    box-shadow:
+        0 0 20px rgba(255, 196, 70, 0.25),
+        0 0 50px rgba(255, 196, 70, 0.15);
+}
+
+/* Tablet and Mobile */
+@media (max-width: 750px) {
+
+    .scene-container {
+        min-height: 100vh;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 16px 30px;
+    }
+
+    .lamp-side {
+        flex: none;
+        width: 100%;
+        height: 280px;
+    }
+
+    .lamp-container {
+        transform: scale(0.78);
+        transform-origin: center center;
+    }
+
+    .login-form {
+        flex: none;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto 20px;
+        padding: 25px 22px;
+    }
+
+    .login-form h2 {
+        font-size: 26px;
+    }
+}
+
+/* Small Phones */
+@media (max-width: 380px) {
+
+    .scene-container {
+        padding: 10px 12px 25px;
+        gap: 5px;
+    }
+
+    .lamp-side {
+        height: 250px;
+    }
+
+    .lamp-container {
+        transform: scale(0.68);
+    }
+
+    .login-form {
+        padding: 22px 17px;
+    }
+
+}
+
+/* Very Short Screens */
+@media (max-height: 650px) and (max-width: 750px) {
+
+    .lamp-side {
+        height: 220px;
+    }
+
+    .lamp-container {
+        transform: scale(0.62);
+    }
+
 }
